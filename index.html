@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEYLA S | Ocean World</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.ocean {
+  background:
+    radial-gradient(circle at 20% 20%, #8af5ff 0%, transparent 25%),
+    radial-gradient(circle at 80% 30%, #1ac9e8 0%, transparent 30%),
+    linear-gradient(135deg, #031f49, #006c9b, #00b9d9, #003b71);
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.5);
+  background: rgba(255,255,255,.15);
+  color: white;
+  font-size: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+  transition: .3s;
+}
+
+.close:hover {
+  background: white;
+  color: #007eac;
+  transform: rotate(90deg);
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(255,255,255,.17);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  animation: bubble 12s linear infinite;
+}
+
+.b1 { left: 10%; width: 25px; height: 25px; animation-delay: 0s; }
+.b2 { left: 25%; width: 50px; height: 50px; animation-delay: 3s; }
+.b3 { left: 45%; width: 18px; height: 18px; animation-delay: 1s; }
+.b4 { left: 65%; width: 35px; height: 35px; animation-delay: 5s; }
+.b5 { left: 85%; width: 60px; height: 60px; animation-delay: 2s; }
+
+@keyframes bubble {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: .7; }
+  100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
+}
+
+.card {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 25px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 30px;
+  background: rgba(255,255,255,.13);
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  backdrop-filter: blur(18px);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.sea-icon {
+  font-size: 65px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,.2));
+}
+
+h1 {
+  font-size: 27px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 13px;
+  opacity: .8;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 15px;
+  background: rgba(255,255,255,.15);
+  outline: none;
+  color: white;
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: rgba(255,255,255,.75);
+}
+
+.input:focus {
+  border-color: white;
+  box-shadow: 0 0 15px rgba(255,255,255,.2);
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 15px;
+  color: #006a94;
+  background: linear-gradient(135deg, #ffffff, #a5f4ff);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.2);
+}
+
+.error {
+  color: #ffe7e7;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.welcome-title {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.welcome-text {
+  line-height: 1.8;
+  font-size: 14px;
+  opacity: .95;
+}
+
+.animals {
+  font-size: 45px;
+  margin: 20px 0;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: .7;
+}
+
+@media(max-width:480px) {
+  .card {
+    padding: 30px 22px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="screen ocean active">
+
+  <button class="close" onclick="exitPage()">×</button>
+
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
+
+  <div class="card">
+    <div class="sea-icon">🐬</div>
+
+    <h1>KEYLA S</h1>
+    <p class="subtitle">WELCOME TO THE OCEAN WORLD</p>
+
+    <input
+      type="text"
+      id="username"
+      class="input"
+      placeholder="Enter your username"
+      autocomplete="off"
+    >
+
+    <input
+      type="password"
+      id="password"
+      class="input"
+      placeholder="Enter your password"
+    >
+
+    <button class="btn" onclick="login()">ENTER OCEAN</button>
+
+    <p id="errorMessage" class="error"></p>
+
+    <div class="footer">EXPLORE THE DEEP BLUE</div>
+  </div>
+</section>
+
+<!-- WELCOME PAGE -->
+<section id="welcomePage" class="screen ocean">
+
+  <button class="close" onclick="exitPage()">×</button>
+
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
+
+  <div class="card">
+    <div class="sea-icon">🌊</div>
+
+    <h1 class="welcome-title">WELCOME!</h1>
+
+    <div class="animals">
+      🐬 🐠 🐚 🪼
+    </div>
+
+    <p class="welcome-text">
+      Welcome to Keyla's Ocean World.<br>
+      A little place beneath the blue sea,<br>
+      filled with beautiful creatures,<br>
+      peaceful waves and endless wonders.
+    </p>
+
+    <div class="footer">DEEP BLUE · DREAM · EXPLORE</div>
+  </div>
+</section>
+
+<script>
+function login() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const error = document.getElementById("errorMessage");
+
+  if (username === "") {
+    error.textContent = "Username harus diisi!";
+    return;
+  }
+
+  if (password !== "2567") {
+    error.textContent = "Password salah, coba lagi!";
+    return;
+  }
+
+  error.textContent = "";
+
+  document.getElementById("loginPage").classList.remove("active");
+  document.getElementById("welcomePage").classList.add("active");
+}
+
+function exitPage() {
+  window.close();
+
+  if (!window.closed) {
+    if (history.length > 1) {
+      history.back();
+    } else {
+      window.location.href = "https://www.google.com";
+    }
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    const loginPage = document.getElementById("loginPage");
+
+    if (loginPage.classList.contains("active")) {
+      login();
+    }
+  }
+});
+</script>
+
+</body>
+    </html>
